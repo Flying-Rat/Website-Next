@@ -21,7 +21,7 @@
     "achievement": {
       "en": "Helping keep the beat going",
       "cs": "Pomáháme držet rytmus",
-      "ja": "ビートを止めない手助け"
+      "ja": "ビートを支える技術協力"
     },
     "description": {
       "en": "Ongoing engineering support for the world's most popular VR rhythm game.\n\n- **Performance.** In VR, a dropped frame is felt right away, so optimization is about holding the frame rate steady on every platform the game ships on.\n- **Platform integrations.** Keeping the game working smoothly with the platforms it's released on.\n- **New features.** Building new functionality into a live game, where a rhythm game's precise timing can't slip.",
