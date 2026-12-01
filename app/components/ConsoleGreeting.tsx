@@ -53,14 +53,23 @@ function palette() {
   };
 }
 
+// Japanese characters are full width: each takes two cells of a monospace line.
+const FULL_WIDTH = /[\u1100-\u115F\u2E80-\uA4CF\uF900-\uFAFF\uFF00-\uFF60\uFFE0-\uFFE6]/g;
+
+function cells(line: string) {
+  return line.length + (line.match(FULL_WIDTH)?.length ?? 0);
+}
+
 /**
  * Pads every line of every block to the longest one, so blocks printed in
  * different colours still line up as one solid card.
  */
 function card(...blocks: string[]) {
   const split = blocks.map((block) => block.split('\n').map((line) => `  ${line}  `));
-  const width = Math.max(...split.flat().map((line) => line.length));
-  return split.map((lines) => lines.map((line) => line.padEnd(width)).join('\n'));
+  const width = Math.max(...split.flat().map(cells));
+  return split.map((lines) =>
+    lines.map((line) => line + ' '.repeat(width - cells(line))).join('\n'),
+  );
 }
 
 /** `label ....... value` rows, with the dots lined up. */

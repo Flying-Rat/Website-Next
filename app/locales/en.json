@@ -642,7 +642,7 @@
       "monaSans": "The typeface you are reading, and its wide cut in the headings.",
       "geistMono": "The monospace behind every label, number and address.",
       "three": "Draws the 3D scene on the home page.",
-      "i18next": "Serves the site in English and Czech.",
+      "i18next": "Serves the site in English, Czech and Japanese.",
       "vercel": "Hosts the site and measures how fast it loads.",
       "bun": "Installs our packages and runs our scripts.",
       "oxc": "Lints and formats the code."
@@ -664,7 +664,7 @@
       "games": "what we've worked on",
       "fly": "you'll see",
       "theme": "lights on, lights off",
-      "lang": "English ⇄ čeština",
+      "lang": "English → čeština → 日本語",
       "cheese": "feed the rat",
       "sudo": "go on, try it",
       "contact": "where to write",

@@ -4,7 +4,8 @@ import { type CSSProperties, Fragment, useRef } from 'react';
 
 import { useAnimationsEnabled } from '../hooks/useAnimationsEnabled';
 import { useScrollFrame } from '../hooks/useScrollFrame';
-import { useTranslation } from '../i18n';
+import { useLanguage, useTranslation } from '../i18n';
+import { splitWords } from '../utils/splitWords';
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
@@ -13,8 +14,7 @@ function cssVars(vars: Record<`--${string}`, number>) {
 }
 
 function Line({ text, lead = false }: { text: string; lead?: boolean }) {
-  // An ordinary space only: a non-breaking one ties a Czech one-letter word to the next.
-  const words = text.split(' ');
+  const { words, gap } = splitWords(text, useLanguage());
 
   return (
     <span
@@ -24,8 +24,11 @@ function Line({ text, lead = false }: { text: string; lead?: boolean }) {
       {words.map((word, index) => (
         // oxlint-disable-next-line react/no-array-index-key -- a word can repeat in a line, and a sentence never reorders
         <Fragment key={index}>
-          {index > 0 && ' '}
-          <span className="motto-word" style={cssVars({ '--word': index })}>
+          {index > 0 && gap}
+          <span
+            className={gap ? 'motto-word' : 'motto-word whitespace-nowrap'}
+            style={cssVars({ '--word': index })}
+          >
             {word}
           </span>
         </Fragment>

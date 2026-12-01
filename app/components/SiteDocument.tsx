@@ -5,7 +5,14 @@ import { Geist_Mono, Mona_Sans } from 'next/font/google';
 import { I18nProvider } from '../i18n/client';
 import { messages } from '../i18n/resources';
 import { type Language, languageName, languages } from '../i18n/settings';
-import { CONTACT_EMAILS, SITE_NAME, SITE_URL, SOCIAL_IMAGE, SOCIAL_PROFILES } from '../lib/site';
+import {
+  CONTACT_EMAILS,
+  CONTACT_LANGUAGES,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_IMAGE,
+  SOCIAL_PROFILES,
+} from '../lib/site';
 import { ConsoleGreeting } from './ConsoleGreeting';
 import { ThemeProvider } from './ThemeProvider';
 
@@ -51,7 +58,7 @@ function structuredData(lang: Language) {
         ].map((point) => ({
           '@type': 'ContactPoint',
           ...point,
-          availableLanguage: languages.map(languageName),
+          availableLanguage: CONTACT_LANGUAGES.map(languageName),
         })),
         address: {
           '@type': 'PostalAddress',

@@ -57,6 +57,20 @@
   padding-inline: max(1.5rem, env(safe-area-inset-left)) max(1.5rem, env(safe-area-inset-right));
 }
 
+/* Mona Sans and Geist Mono have no Japanese glyphs, so those come from the system.
+   The families are named because the generic ones pick poorly on Windows: MS Gothic
+   for `monospace`, and a thin Yu Gothic for `sans-serif`. */
+html:lang(ja) {
+  --font-japanese:
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Noto Sans CJK JP',
+    'BIZ UDPGothic', 'Yu Gothic UI', 'Meiryo';
+  --font-sans: var(--font-mona), var(--font-japanese), sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, 'SF Mono', Menlo, var(--font-japanese), monospace;
+  line-break: strict;
+  text-autospace: normal;
+}
+
 /* ---------------------------------------------------------------- tokens */
 
 html.dark {
@@ -239,6 +253,20 @@ a {
     font-size: clamp(2.125rem, 1.3rem + 3.9vw, 5rem);
     line-height: 0.98;
     letter-spacing: -0.04em;
+  }
+
+  /* Japanese glyphs fill the whole em box and have no wide cut. Headings set for
+     Latin (lines closer than the type is tall, negative tracking) would touch, and
+     a heading should break between phrases, not inside a word. A phrase too long
+     for its box (a job title in katakana) still has to break, or it widens the page. */
+  :lang(ja) :is(.font-display, .hero-title, .section-title, .cta-title) {
+    letter-spacing: 0;
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
+  }
+
+  :lang(ja) :is(.hero-title, .section-title, .cta-title) {
+    line-height: 1.22;
   }
 
   .section-subtitle {

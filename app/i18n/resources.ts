@@ -1,5 +1,6 @@
 import csCommon from '../locales/cs.json';
 import enCommon from '../locales/en.json';
+import jaCommon from '../locales/ja.json';
 import { tieShortWordsDeep } from '../utils/czechTypography';
 import type { Language } from './settings';
 
@@ -9,4 +10,5 @@ export type Messages = typeof enCommon;
 export const messages: Record<Language, Messages> = {
   en: enCommon,
   cs: tieShortWordsDeep(csCommon),
+  ja: jaCommon,
 };

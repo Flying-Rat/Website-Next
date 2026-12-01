@@ -20,11 +20,13 @@
     "image": "/images/projects/beat-saber.webp",
     "achievement": {
       "en": "Helping keep the beat going",
-      "cs": "Pomáháme držet rytmus"
+      "cs": "Pomáháme držet rytmus",
+      "ja": "ビートを止めない手助け"
     },
     "description": {
       "en": "Ongoing engineering support for the world's most popular VR rhythm game.\n\n- **Performance.** In VR, a dropped frame is felt right away, so optimization is about holding the frame rate steady on every platform the game ships on.\n- **Platform integrations.** Keeping the game working smoothly with the platforms it's released on.\n- **New features.** Building new functionality into a live game, where a rhythm game's precise timing can't slip.",
-      "cs": "Dlouhodobá vývojová podpora nejpopulárnější rytmické VR hry na světě.\n\n- **Výkon.** Ve VR je každý vynechaný snímek okamžitě cítit, takže optimalizace znamená udržet stabilní snímkovou frekvenci na každé platformě, kde hra vychází.\n- **Integrace platforem.** Staráme se, aby hra držela krok s platformami, na kterých vychází.\n- **Nové funkce.** Vývoj nových funkcí pro živou hru, která si jako rytmická nemůže dovolit ztratit přesné načasování."
+      "cs": "Dlouhodobá vývojová podpora nejpopulárnější rytmické VR hry na světě.\n\n- **Výkon.** Ve VR je každý vynechaný snímek okamžitě cítit, takže optimalizace znamená udržet stabilní snímkovou frekvenci na každé platformě, kde hra vychází.\n- **Integrace platforem.** Staráme se, aby hra držela krok s platformami, na kterých vychází.\n- **Nové funkce.** Vývoj nových funkcí pro živou hru, která si jako rytmická nemůže dovolit ztratit přesné načasování.",
+      "ja": "世界で最も人気のあるVRリズムゲームへの、継続的なエンジニアリングサポート。\n\n- **パフォーマンス：**VRではフレーム落ちがすぐに体感されます。だから最適化とは、ゲームが出ているすべてのプラットフォームでフレームレートを安定させ続けることです。\n- **プラットフォーム連携：**リリース先のプラットフォームと、ゲームがスムーズに連携し続けるよう保ちます。\n- **新機能：**リズムゲームの精密なタイミングを崩せない運用中のゲームに、新しい機能を組み込みます。"
     }
   },
   {
@@ -56,11 +58,13 @@
     "image": "/images/projects/darkest-dungeon-2-large.webp",
     "achievement": {
       "en": "Brought it to consoles",
-      "cs": "Dostali jsme ji na konzole"
+      "cs": "Dostali jsme ji na konzole",
+      "ja": "コンソールへ届けた"
     },
     "description": {
       "en": "Console ports of the roguelike for PlayStation, Xbox, and Nintendo Switch.\n\n- **Controls.** Reworked controls that were designed for mouse and keyboard, so the game feels natural on a gamepad.\n- **Performance.** Optimized so it holds up on every platform, from current consoles down to handheld hardware.",
-      "cs": "Konzolové porty roguelike hry pro PlayStation, Xbox a Nintendo Switch.\n\n- **Ovládání.** Přepracovali jsme ovládání navržené pro myš a klávesnici tak, aby hra na gamepadu působila přirozeně.\n- **Výkon.** Optimalizace, díky které hra obstojí na každé platformě, od současných konzolí až po handheldy."
+      "cs": "Konzolové porty roguelike hry pro PlayStation, Xbox a Nintendo Switch.\n\n- **Ovládání.** Přepracovali jsme ovládání navržené pro myš a klávesnici tak, aby hra na gamepadu působila přirozeně.\n- **Výkon.** Optimalizace, díky které hra obstojí na každé platformě, od současných konzolí až po handheldy.",
+      "ja": "ローグライク作品の、PlayStation、Xbox、Nintendo Switch向けコンソール移植。\n\n- **操作：**マウスとキーボード向けに設計された操作を作り直し、ゲームパッドでも自然に遊べるようにしました。\n- **パフォーマンス：**現行コンソールから携帯型ハードまで、すべてのプラットフォームで安定して動くよう最適化しました。"
     }
   },
   {
@@ -76,11 +80,13 @@
     "image": "/images/projects/silica-large.webp",
     "achievement": {
       "en": "Won back the frame rate",
-      "cs": "Získali jsme zpět výkon"
+      "cs": "Získali jsme zpět výkon",
+      "ja": "フレームレートを取り戻した"
     },
     "description": {
       "en": "Targeted CPU and GPU performance optimization, driven by profiling rather than guesswork.\n\n- **Profiling first.** We measured where frame time was really going, so each change went after a cost we could actually see.\n- **CPU.** Cut instruction cycles in the busiest code paths.\n- **GPU.** Optimized the render pipeline.",
-      "cs": "Cílená optimalizace výkonu CPU a GPU, postavená na profilování, ne na odhadech.\n\n- **Nejdřív profilování.** Změřili jsme, kde se čas snímku skutečně ztrácí, takže každá úprava mířila na konkrétní, změřené úzké hrdlo.\n- **CPU.** Snížení počtu instrukčních cyklů v nejvytíženějších částech kódu.\n- **GPU.** Optimalizace renderovací pipeline."
+      "cs": "Cílená optimalizace výkonu CPU a GPU, postavená na profilování, ne na odhadech.\n\n- **Nejdřív profilování.** Změřili jsme, kde se čas snímku skutečně ztrácí, takže každá úprava mířila na konkrétní, změřené úzké hrdlo.\n- **CPU.** Snížení počtu instrukčních cyklů v nejvytíženějších částech kódu.\n- **GPU.** Optimalizace renderovací pipeline.",
+      "ja": "当て推量ではなくプロファイリングに基づく、的を絞ったCPU・GPUパフォーマンス最適化。\n\n- **まずプロファイリング：**フレーム時間が実際にどこで使われているかを計測し、変更のひとつひとつが、目に見えるコストを狙うようにしました。\n- **CPU：**最も負荷の高いコードパスで、命令サイクルを削減しました。\n- **GPU：**レンダーパイプラインを最適化しました。"
     }
   },
   {
@@ -108,11 +114,13 @@
     "image": "/images/projects/wrath-large.webp",
     "achievement": {
       "en": "Matched the original, 1:1",
-      "cs": "Trefili jsme originál 1:1"
+      "cs": "Trefili jsme originál 1:1",
+      "ja": "オリジナルを1:1で再現"
     },
     "description": {
       "en": "A rewrite of the original Quake-engine logic in Unity C#, followed by console ports.\n\n- **1:1 parity.** Physics and rendering match the original, so the game looks and plays the same. Matching another engine's movement and visuals leaves little room for approximation.\n- **Consoles.** On that foundation, we ported optimized versions to consoles.",
-      "cs": "Přepis původní logiky Quake enginu do Unity C# a následné konzolové porty.\n\n- **Parita 1:1.** Fyzika a renderování odpovídají originálu, takže hra vypadá a hraje se stejně. Když se má trefit pohyb i obraz jiného enginu, na přibližnost není místo.\n- **Konzole.** Na tomto základě jsme připravili optimalizované verze pro konzole."
+      "cs": "Přepis původní logiky Quake enginu do Unity C# a následné konzolové porty.\n\n- **Parita 1:1.** Fyzika a renderování odpovídají originálu, takže hra vypadá a hraje se stejně. Když se má trefit pohyb i obraz jiného enginu, na přibližnost není místo.\n- **Konzole.** Na tomto základě jsme připravili optimalizované verze pro konzole.",
+      "ja": "オリジナルのQuakeエンジンのロジックをUnityのC#で書き直し、続いてコンソールへ移植。\n\n- **1:1の再現：**物理とレンダリングがオリジナルと一致し、見た目も操作感も同じです。別のエンジンの動きとビジュアルを合わせる作業に、近似の余地はほとんどありません。\n- **コンソール：**その土台の上で、最適化したバージョンをコンソールへ移植しました。"
     }
   },
   {
@@ -136,11 +144,13 @@
     "image": "/images/projects/phantom-fury-large.webp",
     "achievement": {
       "en": "Helped build the gameplay",
-      "cs": "Pomohli jsme s gameplayem"
+      "cs": "Pomohli jsme s gameplayem",
+      "ja": "ゲームプレイ構築を支援"
     },
     "description": {
       "en": "Gameplay engineering inside an established codebase.\n\n- **Core gameplay architecture.** Extended the game's existing architecture rather than replacing it.\n- **System components.** Extended the logic of existing components, so new behavior fits with what was already there.\n- **Approach.** Learn the codebase's conventions first, then build on them.",
-      "cs": "Vývoj gameplaye uvnitř zavedeného kódu.\n\n- **Architektura core gameplaye.** Existující architekturu hry jsme rozšiřovali, nenahrazovali.\n- **Systémové komponenty.** Rozšíření logiky existujících komponent tak, aby nové chování zapadlo do toho, co už ve hře bylo.\n- **Přístup.** Nejdřív si osvojit konvence kódu, potom na nich stavět."
+      "cs": "Vývoj gameplaye uvnitř zavedeného kódu.\n\n- **Architektura core gameplaye.** Existující architekturu hry jsme rozšiřovali, nenahrazovali.\n- **Systémové komponenty.** Rozšíření logiky existujících komponent tak, aby nové chování zapadlo do toho, co už ve hře bylo.\n- **Přístup.** Nejdřív si osvojit konvence kódu, potom na nich stavět.",
+      "ja": "確立されたコードベースの中での、ゲームプレイエンジニアリング。\n\n- **コアゲームプレイのアーキテクチャ：**既存のアーキテクチャを置き換えるのではなく、拡張しました。\n- **システムコンポーネント：**既存コンポーネントのロジックを拡張し、新しい挙動がすでにあるものと馴染むようにしました。\n- **アプローチ：**まずコードベースの流儀を学び、その上に積み上げます。"
     }
   },
   {
@@ -156,11 +166,13 @@
     "image": "/images/projects/specter.webp",
     "achievement": {
       "en": "From concept to gold master",
-      "cs": "Od konceptu až po vydání"
+      "cs": "Od konceptu až po vydání",
+      "ja": "コンセプトからマスターアップまで"
     },
     "description": {
       "en": "Full-cycle engineering, from concept to gold master.\n\n- **Web-native stack.** Built on TypeScript and Babylon.js.\n- **Rendering.** Hardware-accelerated WebGL, so real-time 3D runs directly in the browser.\n- **Ownership.** We owned the whole path, from the first architecture decisions to the final release build.",
-      "cs": "Kompletní technický vývoj od konceptu po vydání.\n\n- **Web-native stack.** Postaveno na TypeScriptu a Babylon.js.\n- **Vykreslování.** Hardwarově akcelerované WebGL, takže 3D v reálném čase běží přímo v prohlížeči.\n- **Odpovědnost.** Měli jsme na starosti celou cestu, od prvních architektonických rozhodnutí až po finální build."
+      "cs": "Kompletní technický vývoj od konceptu po vydání.\n\n- **Web-native stack.** Postaveno na TypeScriptu a Babylon.js.\n- **Vykreslování.** Hardwarově akcelerované WebGL, takže 3D v reálném čase běží přímo v prohlížeči.\n- **Odpovědnost.** Měli jsme na starosti celou cestu, od prvních architektonických rozhodnutí až po finální build.",
+      "ja": "コンセプトからマスターアップまでの、フルサイクルのエンジニアリング。\n\n- **Webネイティブのスタック：**TypeScriptとBabylon.jsで構築しました。\n- **レンダリング：**ハードウェアアクセラレーションの効いたWebGLにより、リアルタイム3Dがブラウザ上で直接動きます。\n- **オーナーシップ：**最初のアーキテクチャ判断から最終リリースビルドまで、全工程を私たちが担いました。"
     }
   },
   {
@@ -184,11 +196,13 @@
     "image": "/images/projects/last-oricru-large.webp",
     "achievement": {
       "en": "Shipped console multiplayer",
-      "cs": "Rozjeli jsme multiplayer"
+      "cs": "Rozjeli jsme multiplayer",
+      "ja": "コンソールのマルチプレイをリリース"
     },
     "description": {
       "en": "Console and multiplayer engineering, close to the hardware.\n\n- **Platform abstraction.** Layers that let a single codebase serve each console target, without platform-specific code leaking into gameplay.\n- **Networking.** Low-level networking code for multiplayer.\n- **Performance.** GPU and CPU optimization.",
-      "cs": "Konzolový a multiplayerový vývoj blízko hardwaru.\n\n- **Abstrakce platforem.** Vrstvy, díky kterým jeden kód obslouží všechny konzole a kód specifický pro platformu neprosakuje do gameplaye.\n- **Síťování.** Nízkoúrovňový síťový kód pro multiplayer.\n- **Výkon.** Optimalizace GPU a CPU."
+      "cs": "Konzolový a multiplayerový vývoj blízko hardwaru.\n\n- **Abstrakce platforem.** Vrstvy, díky kterým jeden kód obslouží všechny konzole a kód specifický pro platformu neprosakuje do gameplaye.\n- **Síťování.** Nízkoúrovňový síťový kód pro multiplayer.\n- **Výkon.** Optimalizace GPU a CPU.",
+      "ja": "ハードウェアに近い領域での、コンソールとマルチプレイのエンジニアリング。\n\n- **プラットフォーム抽象化：**ひとつのコードベースで各コンソールに対応し、プラットフォーム固有のコードがゲームプレイに漏れ出さないようにするレイヤー。\n- **ネットワーク：**マルチプレイのための、低レベルなネットワークコード。\n- **パフォーマンス：**GPUとCPUの最適化。"
     }
   },
   {
@@ -220,11 +234,13 @@
     "image": "/images/projects/darkest-dungeon-1.webp",
     "achievement": {
       "en": "Modernized a classic",
-      "cs": "Zmodernizovali jsme klasiku"
+      "cs": "Zmodernizovali jsme klasiku",
+      "ja": "名作をモダンに刷新"
     },
     "description": {
       "en": "A modernization of the game's legacy C++ codebase.\n\n- **Modern C++.** Updated the code to use modern language features.\n- **Compilers.** It now builds with the latest Clang, GCC, and MSVC. Getting one codebase through three compilers is careful, detail-heavy work.\n- **Builds and dependencies.** Upgraded dependencies and created native x64 builds, giving the game a current, maintainable foundation.",
-      "cs": "Modernizace legacy C++ kódu hry.\n\n- **Moderní C++.** Kód jsme upravili tak, aby využíval moderní vlastnosti jazyka.\n- **Kompilátory.** Hra se teď sestaví v nejnovějších verzích Clangu, GCC i MSVC. Dostat jeden kód přes tři kompilátory je trpělivá práce plná detailů.\n- **Buildy a závislosti.** Aktualizace závislostí a nativní x64 buildy, které hře daly aktuální a udržovatelný základ."
+      "cs": "Modernizace legacy C++ kódu hry.\n\n- **Moderní C++.** Kód jsme upravili tak, aby využíval moderní vlastnosti jazyka.\n- **Kompilátory.** Hra se teď sestaví v nejnovějších verzích Clangu, GCC i MSVC. Dostat jeden kód přes tři kompilátory je trpělivá práce plná detailů.\n- **Buildy a závislosti.** Aktualizace závislostí a nativní x64 buildy, které hře daly aktuální a udržovatelný základ.",
+      "ja": "ゲームのレガシーなC++コードベースのモダナイズ。\n\n- **モダンC++：**最新の言語機能を使うよう、コードを更新しました。\n- **コンパイラ：**最新のClang、GCC、MSVCでビルドできるようになりました。ひとつのコードベースを3つのコンパイラに通すのは、細部への注意が欠かせない緻密な作業です。\n- **ビルドと依存関係：**依存ライブラリを更新し、ネイティブx64ビルドを作成しました。ゲームに、現代的で保守しやすい土台をもたらしています。"
     }
   },
   {
@@ -240,11 +256,13 @@
     "image": "/images/projects/soulbound-legions.webp",
     "achievement": {
       "en": "Helped with gameplay & VFX",
-      "cs": "Přidali jsme gameplay a VFX"
+      "cs": "Přidali jsme gameplay a VFX",
+      "ja": "ゲームプレイとVFXを支援"
     },
     "description": {
       "en": "Gameplay and visual effects work as part of the studio's existing engineering team.\n\n- **Core gameplay.** Programming game logic alongside the people who know the project best.\n- **VFX.** Creating visual effects and implementing them in the game, from first concept to the finished effect in-game.",
-      "cs": "Gameplay a vizuální efekty jako součást existujícího týmu studia.\n\n- **Core gameplay.** Programování herní logiky po boku lidí, kteří projekt znají nejlépe.\n- **VFX.** Tvorba vizuálních efektů a jejich implementace do hry, od prvního návrhu až po efekt běžící přímo ve hře."
+      "cs": "Gameplay a vizuální efekty jako součást existujícího týmu studia.\n\n- **Core gameplay.** Programování herní logiky po boku lidí, kteří projekt znají nejlépe.\n- **VFX.** Tvorba vizuálních efektů a jejich implementace do hry, od prvního návrhu až po efekt běžící přímo ve hře.",
+      "ja": "スタジオの既存エンジニアリングチームの一員として、ゲームプレイとビジュアルエフェクトを担当。\n\n- **コアゲームプレイ：**プロジェクトを最もよく知る人たちと並んで、ゲームロジックをプログラミングしました。\n- **VFX：**ビジュアルエフェクトを制作し、最初のコンセプトからゲーム内の完成形まで実装しました。"
     }
   },
   {
@@ -264,11 +282,13 @@
     "image": "/images/projects/mothergunship-forge-large.webp",
     "achievement": {
       "en": "Kept the engine in shape",
-      "cs": "Udržujeme engine v kondici"
+      "cs": "Udržujeme engine v kondici",
+      "ja": "エンジンを万全に保った"
     },
     "description": {
       "en": "Engine and platform upkeep for a shipped game.\n\n- **Engine migrations.** Moving to a newer engine version touches almost everything, so the work is methodical: migrate, rebuild, fix what the upgrade breaks.\n- **SDKs and middleware.** Platform-specific updates that keep the game running on current tooling for the platforms it ships on.",
-      "cs": "Údržba enginu a platforem u vydané hry.\n\n- **Migrace enginu.** Přechod na novější verzi enginu se dotkne téměř všeho, takže jde o metodickou práci: migrovat, sestavit, opravit, co upgrade rozbil.\n- **SDK a middleware.** Aktualizace specifické pro jednotlivé platformy, díky kterým hra běží na aktuálních nástrojích platforem, na kterých vychází."
+      "cs": "Údržba enginu a platforem u vydané hry.\n\n- **Migrace enginu.** Přechod na novější verzi enginu se dotkne téměř všeho, takže jde o metodickou práci: migrovat, sestavit, opravit, co upgrade rozbil.\n- **SDK a middleware.** Aktualizace specifické pro jednotlivé platformy, díky kterým hra běží na aktuálních nástrojích platforem, na kterých vychází.",
+      "ja": "リリース済みゲームの、エンジンとプラットフォームの保守。\n\n- **エンジン移行：**新しいエンジンバージョンへの移行は、ほぼすべてに影響します。だから作業は着実に進めます。移行し、リビルドし、アップグレードで壊れた箇所を直します。\n- **SDKとミドルウェア：**プラットフォーム固有のアップデートにより、リリース先のプラットフォームの最新ツール環境で、ゲームが動き続けるようにします。"
     }
   },
   {
@@ -293,11 +313,13 @@
     "isInternal": true,
     "achievement": {
       "en": "Shipped a game of our own",
-      "cs": "Vydali jsme vlastní hru"
+      "cs": "Vydali jsme vlastní hru",
+      "ja": "自社ゲームをリリース"
     },
     "description": {
       "en": "Our own game, designed and built in-house: a roguelike platformer about escaping a sinking Aztec temple.\n\n- **Play.** Dig, use your hook, and work through handcrafted levels.\n- **Compete.** Daily leaderboards to measure yourself against.\n- **Release.** Out now on Steam.",
-      "cs": "Naše vlastní hra, navržená a vyrobená u nás: roguelike plošinovka o útěku z potápějícího se aztéckého chrámu.\n\n- **Hraní.** Kopejte, používejte hák a projděte ručně navržené levely.\n- **Soutěžení.** Denní žebříčky, ve kterých se můžete poměřit s ostatními.\n- **Vydání.** Hra už vyšla na Steamu."
+      "cs": "Naše vlastní hra, navržená a vyrobená u nás: roguelike plošinovka o útěku z potápějícího se aztéckého chrámu.\n\n- **Hraní.** Kopejte, používejte hák a projděte ručně navržené levely.\n- **Soutěžení.** Denní žebříčky, ve kterých se můžete poměřit s ostatními.\n- **Vydání.** Hra už vyšla na Steamu.",
+      "ja": "社内でデザインし、開発した自社タイトル。沈みゆくアステカの神殿から脱出する、ローグライクなプラットフォーマーです。\n\n- **遊ぶ：**掘って、フックを使って、手づくりのステージを攻略します。\n- **競う：**デイリーリーダーボードで腕前を比べられます。\n- **リリース：**Steamで発売中です。"
     }
   }
 ]

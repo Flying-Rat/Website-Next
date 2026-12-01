@@ -27,6 +27,9 @@ export const CONTACT_EMAILS = {
   press: 'marty+press@flying-rat.studio',
 };
 
+/** The languages those addresses are answered in, which is not every language the site is in. */
+export const CONTACT_LANGUAGES: Language[] = ['en', 'cs'];
+
 export const PARTNER_URLS = {
   planA: 'https://planacollective.com/',
   zetLabs: 'https://www.zetlabs.ai/',

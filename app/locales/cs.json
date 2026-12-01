@@ -642,7 +642,7 @@
       "monaSans": "Písmo, které právě čtete, a jeho široký řez v nadpisech.",
       "geistMono": "Neproporcionální písmo všech štítků, čísel a adres.",
       "three": "Vykresluje 3D scénu na hlavní stránce.",
-      "i18next": "Díky němu je web v češtině i angličtině.",
+      "i18next": "Díky němu je web v češtině, angličtině i japonštině.",
       "vercel": "Hostuje web a měří, jak rychle se načítá.",
       "bun": "Instaluje balíčky a spouští naše skripty.",
       "oxc": "Kontroluje a formátuje kód."
@@ -664,7 +664,7 @@
       "games": "na čem jsme pracovali",
       "fly": "uvidíš",
       "theme": "rozsvítit, zhasnout",
-      "lang": "čeština ⇄ English",
+      "lang": "English → čeština → 日本語",
       "cheese": "nakrmit krysu",
       "sudo": "no zkus to",
       "contact": "kam napsat",

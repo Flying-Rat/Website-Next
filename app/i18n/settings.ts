@@ -5,6 +5,7 @@
 export const LANGUAGES = {
   en: { ogLocale: 'en_US' },
   cs: { ogLocale: 'cs_CZ' },
+  ja: { ogLocale: 'ja_JP' },
 } as const;
 
 export type Language = keyof typeof LANGUAGES;

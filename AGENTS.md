@@ -1,8 +1,8 @@
 # Flying Rat Studio website
 
 Marketing site for a Prague game co-development studio: a home page plus `/jobs`, `/press`,
-`/games/privacy-policy` and `/credits`, in English (`/jobs`) and Czech (`/cs/jobs`). Every
-page is prerendered as static HTML in every language.
+`/games/privacy-policy` and `/credits`, in English (`/jobs`), Czech (`/cs/jobs`) and Japanese
+(`/ja/jobs`). Every page is prerendered as static HTML in every language.
 
 Stack: Next.js 16 (App Router, Turbopack), React 19 with the React Compiler, TypeScript,
 Tailwind CSS v4, i18next, three.js. The package manager is **bun**.
@@ -46,7 +46,7 @@ app/
   hooks/                    useInView, useScrollFrame, usePageIdle, useAnimationsEnabled, ...
   components/SiteDocument.tsx   the <html> document: fonts, providers, JSON-LD
   i18n/                     languages, paths and i18next; import hooks from `app/i18n`
-  locales/en.json, cs.json  all user-facing copy
+  locales/en.json, cs.json, ja.json   all user-facing copy
   data/projects.json        the games in "Our Work" (per-language text inside)
   lib/site.ts               site URL, social profiles, contact emails, list of pages
   lib/seo.ts                `metadataFor()`: titles, canonicals, hreflang and social cards
@@ -60,11 +60,15 @@ renders a `*Client.tsx` component.
 
 ## Copy and languages
 
-- Every user-facing string lives in `app/locales/en.json` **and** `cs.json`. Add or change a
-  key in both files in the same change; the two files must have identical keys.
+- Every user-facing string lives in `app/locales/en.json`, `cs.json` **and** `ja.json`. Add or
+  change a key in all of them in the same change; the files must have identical keys.
 - Read copy with `useTranslation()` from `app/i18n`. Do not hard-code text in components,
   including `aria-label`s. Proper nouns (studio and game names) are the only exception.
 - Write Czech with ordinary spaces. `utils/czechTypography.ts` ties one-letter words.
+- Write Japanese without spaces around Latin words. It has no spaces to split on: code that
+  cuts copy into words uses `splitWords()` from `utils/splitWords.ts`, never `split(' ')`.
+- The Japanese copy and privacy policy were translated from English by an AI and have not
+  been reviewed by a native speaker. English is the source: change it first, then the others.
 - Page titles and descriptions are copy too: `meta.pages.<id>` in the locale files.
 
 ## Languages
@@ -98,6 +102,8 @@ renders a `*Client.tsx` component.
   `globals.css`. Check every visual change in both.
 - Write `backdrop-filter` unprefixed only; the pipeline adds the prefix.
 - Do not add colours, fonts or decorative components. New pages keep the site's style.
+- Japanese text is drawn in the reader's system font (`html:lang(ja)` in `globals.css`); the
+  site loads no Japanese web font. Its heading overrides live beside the heading classes.
 
 ## Components and hooks
 
@@ -164,7 +170,7 @@ renders a `*Client.tsx` component.
 - `bun run check` exits 0. oxlint fails on warnings; fix the code instead of disabling a
   rule. A suppression needs a `-- reason` on the same line.
 - `bun run build` passes when routes, metadata, config or `globals.css` changed.
-- UI changes were looked at in both languages, both themes, and at 390px and desktop width.
+- UI changes were looked at in every language, both themes, and at 390px and desktop width.
 - Say plainly what was not verified.
 
 ## Boundaries
