@@ -1,12 +1,13 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { projects } from '../data/projects';
 import { useAnimationsEnabled } from '../hooks/useAnimationsEnabled';
 import { usePageIdle } from '../hooks/usePageIdle';
 import { useTheme } from '../hooks/useTheme';
-import { useLanguage, useTranslation } from '../i18n';
+import { languages, useLanguage, useLanguageHref, useLocalizedPath, useTranslation } from '../i18n';
 import { absoluteUrl, CONTACT_EMAILS, SITE_NAME } from '../lib/site';
 import { RAT_MARK } from './Logo';
 
@@ -89,7 +90,10 @@ function FlyingRat({ onLanded }: { onLanded: () => void }) {
 
 export function ConsoleGreeting() {
   const { t } = useTranslation();
-  const [language, setLanguage] = useLanguage();
+  const language = useLanguage();
+  const languageHref = useLanguageHref();
+  const localize = useLocalizedPath();
+  const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
   const animate = useAnimationsEnabled();
   const idle = usePageIdle();
@@ -105,7 +109,7 @@ export function ConsoleGreeting() {
     const status = `> rat.status()\n${t('console.status').replaceAll(/^/gm, '  ')}`;
     const [story, link, hint] = card(
       `${t('console.intro')}\n\n${status}\n\n${t('console.cta')}`,
-      absoluteUrl('/jobs'),
+      absoluteUrl('/jobs', language),
       `\n${t('console.hint')}\n`,
     );
 
@@ -118,12 +122,12 @@ export function ConsoleGreeting() {
     );
     // oxlint-disable-next-line no-console -- the console is where this easter egg lives
     console.log(`%c${story}\n%c${link}\n%c${hint}`, colors.muted, colors.link, colors.body);
-  }, [idle, t]);
+  }, [idle, t, language]);
 
   // Rebuilt whenever the language or theme changes, so every reply is current.
   useEffect(() => {
     const hire = () => {
-      window.location.assign('/jobs');
+      window.location.assign(localize('/jobs'));
       return t('console.hireReply');
     };
 
@@ -157,8 +161,8 @@ export function ConsoleGreeting() {
         return t(next === 'dark' ? 'console.themeDark' : 'console.themeLight');
       },
       lang: () => {
-        const next = language === 'en' ? 'cs' : 'en';
-        setLanguage(next);
+        const next = languages[(languages.indexOf(language) + 1) % languages.length];
+        router.push(languageHref(next), { scroll: false });
         return t('console.langReply', { lng: next });
       },
       cheese: () => {
@@ -179,7 +183,7 @@ export function ConsoleGreeting() {
       rat: { configurable: true, value: rat },
       hire: { configurable: true, value: hire },
     });
-  }, [t, language, setLanguage, resolvedTheme, setTheme, animate]);
+  }, [t, language, languageHref, localize, router, resolvedTheme, setTheme, animate]);
 
   return flight > 0 ? <FlyingRat key={flight} onLanded={() => setFlight(0)} /> : null;
 }

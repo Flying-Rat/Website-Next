@@ -3,13 +3,13 @@
 import Image from 'next/image';
 import { useEffect } from 'react';
 
-import { ContactSection } from '../components/ContactSection';
-import { ArrowRightIcon, CheckIcon, LinkIcon, MapPinIcon } from '../components/icons';
-import { LabelledList } from '../components/LabelledList';
-import { SecondaryPageShell } from '../components/SecondaryPageShell';
-import { SectionHeader } from '../components/SectionHeader';
-import { useClipboard } from '../hooks/useClipboard';
-import { useTranslation } from '../i18n';
+import { ContactSection } from '../../components/ContactSection';
+import { ArrowRightIcon, CheckIcon, LinkIcon, MapPinIcon } from '../../components/icons';
+import { LabelledList } from '../../components/LabelledList';
+import { SecondaryPageShell } from '../../components/SecondaryPageShell';
+import { SectionHeader } from '../../components/SectionHeader';
+import { useClipboard } from '../../hooks/useClipboard';
+import { useTranslation } from '../../i18n';
 import { HiringTimeline } from './HiringTimeline';
 import { jobSections as sections } from './jobSections';
 import { PastPositions } from './PastPositions';

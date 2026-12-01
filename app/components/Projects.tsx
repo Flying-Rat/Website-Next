@@ -7,7 +7,7 @@ import { useReducer, useRef, useState } from 'react';
 import { type Project, projects } from '../data/projects';
 import { useAnimationsEnabled } from '../hooks/useAnimationsEnabled';
 import { useInView } from '../hooks/useInView';
-import { type Language, useLanguage, useTranslation } from '../i18n';
+import { type Language, useLanguage, useLocalizedPath, useTranslation } from '../i18n';
 import { pad2 } from '../utils/pad2';
 import { renderSimpleMarkdown } from '../utils/renderSimpleMarkdown';
 import { FadeInView } from './FadeInView';
@@ -54,7 +54,8 @@ function handleRowKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
 }
 
 export const Projects = () => {
-  const [currentLang] = useLanguage();
+  const currentLang = useLanguage();
+  const localize = useLocalizedPath();
   const { t } = useTranslation();
   const shouldAnimate = useAnimationsEnabled();
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -231,7 +232,10 @@ export const Projects = () => {
                 {t('projects.privacy.title')}
               </p>
             </div>
-            <Link href={PRIVACY_POLICY_HREF} className="btn btn-sm btn-secondary shrink-0">
+            <Link
+              href={localize(PRIVACY_POLICY_HREF)}
+              className="btn btn-sm btn-secondary shrink-0"
+            >
               {t('projects.privacy.cta')}
               <ArrowRightIcon className="btn-arrow size-3.5" />
             </Link>

@@ -1,7 +1,7 @@
 'use client';
 
-import { CrossIcon } from '../components/icons';
-import { useTranslation } from '../i18n';
+import { CrossIcon } from '../../components/icons';
+import { useTranslation } from '../../i18n';
 
 interface PastPosition {
   key: string;

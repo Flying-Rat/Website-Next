@@ -2,12 +2,12 @@
 
 import { useRef, useState } from 'react';
 
-import { FadeInView } from '../components/FadeInView';
-import { ArrowRightIcon, CheckIcon } from '../components/icons';
-import { MartyAvatar } from '../components/MartyAvatar';
-import { useAnimationsEnabled } from '../hooks/useAnimationsEnabled';
-import { useScrollFrame } from '../hooks/useScrollFrame';
-import { pad2 } from '../utils/pad2';
+import { FadeInView } from '../../components/FadeInView';
+import { ArrowRightIcon, CheckIcon } from '../../components/icons';
+import { MartyAvatar } from '../../components/MartyAvatar';
+import { useAnimationsEnabled } from '../../hooks/useAnimationsEnabled';
+import { useScrollFrame } from '../../hooks/useScrollFrame';
+import { pad2 } from '../../utils/pad2';
 
 type Step = { title: string; description: string };
 

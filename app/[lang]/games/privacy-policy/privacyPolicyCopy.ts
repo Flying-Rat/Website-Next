@@ -1,5 +1,5 @@
-import type { Language } from '../../i18n';
-import { tieShortWordsDeep } from '../../utils/czechTypography';
+import type { Language } from '../../../i18n';
+import { tieShortWordsDeep } from '../../../utils/czechTypography';
 
 export type PolicyBlock =
   | { type: 'p'; text: string }

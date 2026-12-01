@@ -71,7 +71,7 @@ export function UnlockToast({
   linkLabel: string;
   animate: boolean;
 }) {
-  const [language] = useLanguage();
+  const language = useLanguage();
   const [feed, setFeed] = useState({ step: 0, leaving: false });
 
   if (unlockable.length === 0) {

@@ -1,7 +1,9 @@
 'use client';
 
+import Link from 'next/link';
+
 import { useTheme } from '../hooks/useTheme';
-import { languages, useLanguage, useTranslation } from '../i18n';
+import { languages, useLanguage, useLanguageHref, useTranslation } from '../i18n';
 import { MonitorIcon, MoonIcon, SunIcon } from './icons';
 
 export function HeaderControls({
@@ -13,7 +15,8 @@ export function HeaderControls({
   touch?: boolean;
 }) {
   const { t } = useTranslation();
-  const [currentLang, setLanguage] = useLanguage();
+  const currentLang = useLanguage();
+  const languageHref = useLanguageHref();
   const { theme, cycleTheme, mounted } = useTheme();
 
   return (
@@ -30,20 +33,20 @@ export function HeaderControls({
                 /
               </span>
             )}
-            <button
-              type="button"
-              onClick={() => {
-                setLanguage(lang);
-                onLanguageChange?.();
-              }}
-              aria-pressed={currentLang === lang}
+            <Link
+              href={languageHref(lang)}
+              // The same page in another language: keep the reader where they are.
+              scroll={false}
+              onClick={onLanguageChange}
+              aria-current={currentLang === lang ? 'true' : undefined}
+              hrefLang={lang}
               lang={lang}
-              className={`${touch ? 'min-h-11 min-w-11 px-3' : 'px-1.5 py-1'} cursor-pointer uppercase transition-colors ${
+              className={`${touch ? 'flex min-h-11 min-w-11 items-center justify-center px-3' : 'px-1.5 py-1'} uppercase transition-colors ${
                 currentLang === lang ? 'text-ink' : 'text-subtle hover:text-ink'
               }`}
             >
               {lang}
-            </button>
+            </Link>
           </span>
         ))}
       </div>

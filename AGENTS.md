@@ -1,8 +1,8 @@
 # Flying Rat Studio website
 
 Marketing site for a Prague game co-development studio: a home page plus `/jobs`, `/press`,
-`/games/privacy-policy` and `/credits`, in English and Czech. Every page is prerendered as
-static HTML.
+`/games/privacy-policy` and `/credits`, in English (`/jobs`) and Czech (`/cs/jobs`). Every
+page is prerendered as static HTML in every language.
 
 Stack: Next.js 16 (App Router, Turbopack), React 19 with the React Compiler, TypeScript,
 Tailwind CSS v4, i18next, three.js. The package manager is **bun**.
@@ -33,25 +33,30 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ```
 app/
-  layout.tsx, page.tsx      root layout (fonts, metadata defaults, JSON-LD) and home page
-  HomeClient.tsx            the home page's sections, in order
+  [lang]/                   every page, once per language (see "Languages" below)
+    layout.tsx, page.tsx    root layout and home page
+    HomeClient.tsx          the home page's sections, in order
+    jobs/, press/, credits/, games/privacy-policy/   one folder per page
+  global-not-found.tsx      the static 404 for any URL no page matches
+  NotFoundClient.tsx        that 404's content
   components/               shared components; components/icons/ holds every icon
   components/aboutDemos/    the About section's swappable demos, one folder each:
                             `rockfall` (the default), `cannon3d` and `island`, picked
                             with the switcher under each demo; see "About demos" below
   hooks/                    useInView, useScrollFrame, usePageIdle, useAnimationsEnabled, ...
-  i18n/                     i18next setup; import `useTranslation`, `useLanguage` from here
+  components/SiteDocument.tsx   the <html> document: fonts, providers, JSON-LD
+  i18n/                     languages, paths and i18next; import hooks from `app/i18n`
   locales/en.json, cs.json  all user-facing copy
   data/projects.json        the games in "Our Work" (per-language text inside)
   lib/site.ts               site URL, social profiles, contact emails, list of pages
-  lib/seo.ts                `pageMetadata()` for page titles, canonicals and social cards
-  jobs/, press/, credits/, games/privacy-policy/   one folder per page
+  lib/seo.ts                `metadataFor()`: titles, canonicals, hreflang and social cards
   sitemap.ts, robots.ts, llms.txt/route.ts         generated from lib/site.ts and the copy
   globals.css               design tokens, component classes, per-section styles
 public/images/              site images (WebP); public/press-kit/ holds press downloads
 ```
 
-A page is a thin server file that exports `metadata` and renders a `*Client.tsx` component.
+A page is a thin server file that exports `generateMetadata = metadataFor('<id>')` and
+renders a `*Client.tsx` component.
 
 ## Copy and languages
 
@@ -60,6 +65,21 @@ A page is a thin server file that exports `metadata` and renders a `*Client.tsx`
 - Read copy with `useTranslation()` from `app/i18n`. Do not hard-code text in components,
   including `aria-label`s. Proper nouns (studio and game names) are the only exception.
 - Write Czech with ordinary spaces. `utils/czechTypography.ts` ties one-letter words.
+- Page titles and descriptions are copy too: `meta.pages.<id>` in the locale files.
+
+## Languages
+
+- The languages are listed once, in `LANGUAGES` in `app/i18n/settings.ts`. Routes, the
+  switcher, `hreflang` links, the sitemap and the rewrites in `next.config.ts` follow it.
+- The default language has no prefix: `/jobs` is rewritten to `app/[lang]/jobs` with
+  `lang = en`, and `/en/jobs` redirects to `/jobs`. Other languages keep theirs (`/cs/jobs`).
+- Never write an internal link as a bare path. Use `useLocalizedPath()` in components
+  (`localize('/jobs')`) and `absoluteUrl(path, lang)` for full URLs.
+- Read the page's language with `useLanguage()` in client components and `pageLanguage()`
+  (from `lib/seo.ts`) on the server. The URL decides it; nothing else does.
+- To add a language: add it to `LANGUAGES`, add its locale file to `i18n/resources.ts`, and
+  fill the `Record<Language, …>` data (`data/projects.json`, the privacy policy copy);
+  type-checking lists what is missing.
 - Do not invent facts: client names, numbers, dates and promises come from the owner.
 
 ## Styling
@@ -130,8 +150,8 @@ A page is a thin server file that exports `metadata` and renders a `*Client.tsx`
 
 ## Metadata, SEO and images
 
-- A new page exports `metadata = pageMetadata({ title, description, path })` and is added
-  to `SITE_PAGES` in `lib/site.ts`, which feeds the sitemap.
+- A new page goes in `app/[lang]/`, is added to `SITE_PAGES` in `lib/site.ts` (which feeds
+  the sitemap) and gets `meta.pages.<id>` copy in every locale file.
 - The site URL, social profiles and contact emails are defined only in `lib/site.ts`.
 - Site images are WebP in `public/images/`, rendered with `next/image` and an accurate
   `sizes`. Use `preload` (not the deprecated `priority`) on the largest above-the-fold

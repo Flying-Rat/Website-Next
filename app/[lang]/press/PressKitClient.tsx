@@ -3,19 +3,19 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 
-import { ContactSection, FOUNDER } from '../components/ContactSection';
+import { ContactSection, FOUNDER } from '../../components/ContactSection';
 import {
   CheckIcon,
   CopyIcon,
   CrossIcon,
   DownloadIcon,
   ExternalLinkIcon,
-} from '../components/icons';
-import { SecondaryPageShell } from '../components/SecondaryPageShell';
-import { SplitSection } from '../components/SplitSection';
-import { projects } from '../data/projects';
-import { useClipboard } from '../hooks/useClipboard';
-import { useTranslation } from '../i18n';
+} from '../../components/icons';
+import { SecondaryPageShell } from '../../components/SecondaryPageShell';
+import { SplitSection } from '../../components/SplitSection';
+import { projects } from '../../data/projects';
+import { useClipboard } from '../../hooks/useClipboard';
+import { useTranslation } from '../../i18n';
 
 const PRESS_EMAIL = 'marty+press@flying-rat.studio';
 const LOGO_ARCHIVE = '/press-kit/flying-rat-logos.zip';

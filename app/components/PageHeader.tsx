@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 
-import { useTranslation } from '../i18n';
+import { useLocalizedPath, useTranslation } from '../i18n';
 import { ArrowLeftIcon } from './icons';
 import { SiteHeader } from './SiteHeader';
 
@@ -13,6 +13,7 @@ type PageNavItem = {
 
 export function PageHeader({ navItems }: { navItems: PageNavItem[] }) {
   const { t } = useTranslation();
+  const localize = useLocalizedPath();
 
   return (
     <SiteHeader
@@ -20,7 +21,7 @@ export function PageHeader({ navItems }: { navItems: PageNavItem[] }) {
       links={navItems.map(({ id, label }) => ({ href: `#${id}`, label }))}
       brand={
         <Link
-          href="/"
+          href={localize('/')}
           className="group -my-1 flex items-center gap-2.5 py-1 text-sm font-medium text-ink"
         >
           <span className="flex size-8 items-center justify-center rounded-full border border-line-strong transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-page">

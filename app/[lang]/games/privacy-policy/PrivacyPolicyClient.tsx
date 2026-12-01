@@ -1,9 +1,9 @@
 'use client';
 
-import { ExternalLinkIcon } from '../../components/icons';
-import { SecondaryPageShell } from '../../components/SecondaryPageShell';
-import { useLanguage } from '../../i18n';
-import { pad2 } from '../../utils/pad2';
+import { ExternalLinkIcon } from '../../../components/icons';
+import { SecondaryPageShell } from '../../../components/SecondaryPageShell';
+import { useLanguage } from '../../../i18n';
+import { pad2 } from '../../../utils/pad2';
 import { type PolicyBlock, type PolicySection, privacyPolicyCopy } from './privacyPolicyCopy';
 
 function PolicyLink({ href, children }: { href: string; children: string }) {
@@ -89,7 +89,7 @@ function Section({ section, index }: { section: PolicySection; index: number }) 
 }
 
 export function PrivacyPolicyClient() {
-  const [currentLang] = useLanguage();
+  const currentLang = useLanguage();
   const copy = privacyPolicyCopy[currentLang];
   const navItems = copy.sections.flatMap((section) =>
     section.nav ? [{ id: section.id, label: section.nav }] : [],

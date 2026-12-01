@@ -1,14 +1,12 @@
+import { defaultLanguage, type Language, localizedPath } from '../i18n/settings';
+
 export const SITE_URL = 'https://www.flying-rat.studio';
 export const SITE_NAME = 'Flying Rat Studio';
-export const SITE_TITLE = 'Flying Rat Studio | Game Development Studio';
-export const SITE_DESCRIPTION =
-  'Prague-based game development studio crafting gameplay that feels amazing. We collaborate with top studios on titles like Beat Saber, Darkest Dungeon 2, and more.';
 
 export const SOCIAL_IMAGE = {
   url: '/og-image.jpg',
   width: 1200,
   height: 630,
-  alt: 'The Flying Rat Studio team on a Prague rooftop, under the headline "Unlocking Adventures"',
 };
 
 export const SOCIAL_PROFILES = {
@@ -34,15 +32,19 @@ export const PARTNER_URLS = {
   zetLabs: 'https://www.zetlabs.ai/',
 };
 
+/** Every page, in every language. `id` names its title and description in `meta.pages`. */
 export const SITE_PAGES = [
-  { path: '/', priority: 1 },
-  { path: '/jobs', priority: 0.8 },
-  { path: '/press', priority: 0.5 },
-  { path: '/games/privacy-policy', priority: 0.3 },
-  { path: '/credits', priority: 0.2 },
-];
+  { id: 'home', path: '/', priority: 1 },
+  { id: 'jobs', path: '/jobs', priority: 0.8 },
+  { id: 'press', path: '/press', priority: 0.5 },
+  { id: 'privacyPolicy', path: '/games/privacy-policy', priority: 0.3 },
+  { id: 'credits', path: '/credits', priority: 0.2 },
+] as const;
+
+export type SitePage = (typeof SITE_PAGES)[number];
 
 /** An absolute URL for a path on this site; the home page has no trailing slash. */
-export function absoluteUrl(path: string): string {
-  return path === '/' ? SITE_URL : `${SITE_URL}${path}`;
+export function absoluteUrl(path: string, lang: Language = defaultLanguage): string {
+  const url = localizedPath(lang, path);
+  return url === '/' ? SITE_URL : `${SITE_URL}${url}`;
 }

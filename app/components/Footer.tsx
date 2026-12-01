@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useSyncExternalStore } from 'react';
 
-import { useTranslation } from '../i18n';
+import { useLocalizedPath, useTranslation } from '../i18n';
 import { Logo } from './Logo';
 
 /** The year of this build (see next.config.ts): what the server prints, and what
@@ -15,6 +15,7 @@ const getBuildYear = () => BUILD_YEAR;
 
 export function Footer() {
   const { t } = useTranslation();
+  const localize = useLocalizedPath();
   const year = useSyncExternalStore(subscribeToNothing, getYear, getBuildYear);
 
   return (
@@ -27,13 +28,13 @@ export function Footer() {
           </div>
           {/* Negative margin + padding: finger-sized targets without moving the text. */}
           <nav aria-label={t('footer.navLabel')} className="-my-3 flex gap-6 text-sm text-muted">
-            <Link href="/jobs" className="py-3 transition-colors hover:text-ink">
+            <Link href={localize('/jobs')} className="py-3 transition-colors hover:text-ink">
               {t('footer.jobs')}
             </Link>
-            <Link href="/press" className="py-3 transition-colors hover:text-ink">
+            <Link href={localize('/press')} className="py-3 transition-colors hover:text-ink">
               {t('footer.press')}
             </Link>
-            <Link href="/credits" className="py-3 transition-colors hover:text-ink">
+            <Link href={localize('/credits')} className="py-3 transition-colors hover:text-ink">
               {t('footer.credits')}
             </Link>
           </nav>

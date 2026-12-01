@@ -17,8 +17,8 @@ import {
   SkipLink,
   TechStack,
   WhatWeDo,
-} from './components';
-import { useSectionObserver } from './hooks/useSectionObserver';
+} from '../components';
+import { useSectionObserver } from '../hooks/useSectionObserver';
 
 export function HomeClient() {
   useSectionObserver();

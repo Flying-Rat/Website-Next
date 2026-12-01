@@ -1,68 +1,80 @@
 'use client';
 
-import i18next from 'i18next';
-import { useSyncExternalStore } from 'react';
-import { initReactI18next } from 'react-i18next';
+import { createInstance, type i18n } from 'i18next';
+import { usePathname } from 'next/navigation';
+import { createContext, createElement, useContext } from 'react';
+import { I18nextProvider } from 'react-i18next';
 
-import csCommon from '../locales/cs.json';
-import enCommon from '../locales/en.json';
-import { tieShortWordsDeep } from '../utils/czechTypography';
-import { fallbackLng, getOptions, type Language } from './settings';
+import { messages } from './resources';
+import {
+  defaultLanguage,
+  type Language,
+  languages,
+  localizedPath,
+  splitLocalizedPath,
+} from './settings';
 
-const resources = {
-  en: { common: enCommon },
-  cs: { common: tieShortWordsDeep(csCommon) },
-};
+const instances = new Map<Language, i18n>();
 
-const i18nInstance = i18next.use(initReactI18next);
-
-if (!i18nInstance.isInitialized) {
-  i18nInstance.init({
-    ...getOptions(),
-    resources,
-    lng: fallbackLng,
-  });
-} else {
-  // This module re-evaluates on hot reload while the i18next singleton lives on.
-  // Refresh its bundles so edited locale files show up without restarting dev
-  // (otherwise the server keeps rendering raw keys for anything newly added).
-  for (const [lng, namespaces] of Object.entries(resources)) {
-    i18nInstance.addResourceBundle(lng, 'common', namespaces.common, true, true);
+// One instance per language rather than one switched globally: pages in different
+// languages are prerendered side by side, and a shared instance would leak one
+// page's language into another.
+function instanceFor(lang: Language): i18n {
+  let instance = instances.get(lang);
+  if (!instance) {
+    instance = createInstance();
+    void instance.init({
+      lng: lang,
+      fallbackLng: defaultLanguage,
+      supportedLngs: languages,
+      defaultNS: 'common',
+      ns: 'common',
+      resources: Object.fromEntries(
+        languages.map((language) => [language, { common: messages[language] }]),
+      ),
+      initAsync: false,
+    });
+    instances.set(lang, instance);
   }
+  return instance;
 }
 
-function subscribeToLanguage(callback: () => void) {
-  i18next.on('languageChanged', callback);
-  return () => {
-    i18next.off('languageChanged', callback);
-  };
-}
+type LanguageState = { lang: Language; switchTo?: string };
 
-function getLanguageSnapshot(): Language {
-  return (i18next.language as Language) || fallbackLng;
-}
+const LanguageContext = createContext<LanguageState>({ lang: defaultLanguage });
 
-function getServerSnapshot(): Language {
-  return fallbackLng;
-}
-
-function changeLanguage(lng: Language) {
-  void i18next.changeLanguage(lng);
-  if (typeof window !== 'undefined') {
-    localStorage.setItem('i18nextLng', lng);
-    // Screen readers pick their voice, and browsers their hyphenation, from this.
-    document.documentElement.lang = lng;
-  }
-}
-
-export function useLanguage(): [Language, (lng: Language) => void] {
-  const currentLang = useSyncExternalStore(
-    subscribeToLanguage,
-    getLanguageSnapshot,
-    getServerSnapshot,
+/**
+ * `switchTo` is the site path the language switch leads to when the current URL has
+ * no counterpart in other languages (the 404); by default it keeps the current page.
+ */
+export function I18nProvider({
+  lang,
+  switchTo,
+  children,
+}: LanguageState & { children: React.ReactNode }) {
+  return createElement(
+    LanguageContext,
+    { value: { lang, switchTo } },
+    createElement(I18nextProvider, { i18n: instanceFor(lang) }, children),
   );
+}
 
-  return [currentLang, changeLanguage];
+/** The language of the page being shown, which its URL decides. */
+export function useLanguage(): Language {
+  return useContext(LanguageContext).lang;
+}
+
+/** Maps a site path (`/jobs`, `/#projects`) to its URL in the page's language. */
+export function useLocalizedPath(): (path: string) => string {
+  const lang = useLanguage();
+  return (path) => localizedPath(lang, path);
+}
+
+/** The URL of the current page in another language. */
+export function useLanguageHref(): (lang: Language) => string {
+  const { switchTo } = useContext(LanguageContext);
+  const { path } = splitLocalizedPath(usePathname());
+  return (lang) => localizedPath(lang, switchTo ?? path);
 }
 
 export { useTranslation } from 'react-i18next';

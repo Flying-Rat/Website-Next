@@ -685,5 +685,35 @@
     ],
     "sudoReply": "rat není v souboru sudoers. Incident bude nahlášen Martymu.",
     "contactReply": "Ozvi se."
+  },
+  "meta": {
+    "socialImageAlt": "Tým Flying Rat Studio na pražské střeše pod nadpisem „Unlocking Adventures“",
+    "pages": {
+      "home": {
+        "title": "Flying Rat Studio | Studio pro vývoj her",
+        "description": "Pražské studio pro vývoj her, které tvoří gameplay, jaký baví hrát. Spolupracujeme s předními studii na titulech jako Beat Saber, Darkest Dungeon 2 a dalších.",
+        "socialDescription": "Pražské studio pro vývoj her, které tvoří gameplay, jaký baví hrát."
+      },
+      "jobs": {
+        "title": "Kariéra | Flying Rat Studio",
+        "description": "Přidej se k Flying Rat Studiu v Praze. Hledáme programátory, producenty, marketéry a IT specialisty, kteří s námi budou vydávat skvělé hry.",
+        "socialDescription": "Přidej se k Flying Rat Studiu v Praze. Hledáme programátory, producenty, marketéry a IT specialisty."
+      },
+      "press": {
+        "title": "Pro média | Flying Rat Studio",
+        "description": "Stáhněte si oficiální loga a materiály značky Flying Rat Studio. Press kit obsahuje loga ve formátech SVG a PNG a zásady jejich použití.",
+        "socialDescription": "Stáhněte si oficiální loga a materiály značky Flying Rat Studio pro tisk a média."
+      },
+      "privacyPolicy": {
+        "title": "Zásady ochrany soukromí | Flying Rat Studio",
+        "description": "Zásady ochrany soukromí Flying Rat Studia pro hry na PC a konzolích.",
+        "socialDescription": "Zásady ochrany soukromí Flying Rat Studia pro hry na PC a konzolích."
+      },
+      "credits": {
+        "title": "Poděkování | Flying Rat Studio",
+        "description": "Open-source software, písma a služby, na kterých stojí web Flying Rat Studia, s poděkováním lidem, kteří je tvoří.",
+        "socialDescription": "Open-source software, písma a služby, na kterých stojí web Flying Rat Studia."
+      }
+    }
   }
 }

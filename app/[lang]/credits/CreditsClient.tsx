@@ -1,9 +1,9 @@
 'use client';
 
-import { ExternalLinkIcon } from '../components/icons';
-import { SecondaryPageShell } from '../components/SecondaryPageShell';
-import { SplitSection } from '../components/SplitSection';
-import { useTranslation } from '../i18n';
+import { ExternalLinkIcon } from '../../components/icons';
+import { SecondaryPageShell } from '../../components/SecondaryPageShell';
+import { SplitSection } from '../../components/SplitSection';
+import { useTranslation } from '../../i18n';
 
 type Credit = {
   /** Locale key under `credits.items`, holding what the project does for this site. */

@@ -4,10 +4,11 @@ import Link from 'next/link';
 
 import { ArrowRightIcon } from './components/icons';
 import { SecondaryPageShell } from './components/SecondaryPageShell';
-import { useTranslation } from './i18n';
+import { useLocalizedPath, useTranslation } from './i18n';
 
 export function NotFoundClient() {
   const { t } = useTranslation();
+  const localize = useLocalizedPath();
 
   return (
     <SecondaryPageShell navItems={[]}>
@@ -18,11 +19,11 @@ export function NotFoundClient() {
         <h1 className="section-title mt-4 max-w-3xl">{t('notFound.title')}</h1>
         <p className="section-subtitle mt-5 max-w-xl">{t('notFound.body')}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/" className="btn btn-primary">
+          <Link href={localize('/')} className="btn btn-primary">
             {t('notFound.home')}
             <ArrowRightIcon className="btn-arrow size-4" />
           </Link>
-          <Link href="/#projects" className="btn btn-secondary">
+          <Link href={localize('/#projects')} className="btn btn-secondary">
             {t('notFound.work')}
           </Link>
         </div>

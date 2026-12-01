@@ -1,5 +1,6 @@
+import { jobSections } from '../[lang]/jobs/jobSections';
 import { projects } from '../data/projects';
-import { jobSections } from '../jobs/jobSections';
+import { languageName, languages } from '../i18n/settings';
 import { absoluteUrl, CONTACT_EMAILS, SITE_NAME, SOCIAL_PROFILES } from '../lib/site';
 import en from '../locales/en.json';
 
@@ -24,7 +25,10 @@ function buildLlmsTxt(): string {
       bullet('Founded', factSheet.foundedValue),
       bullet('Team', factSheet.teamSizeValue),
       bullet('Legal entity', factSheet.legalEntityName),
-      bullet('Languages', 'English and Czech; every page has a language switch'),
+      bullet(
+        'Languages',
+        languages.map((lang) => `${languageName(lang)} (${absoluteUrl('/', lang)})`).join(', '),
+      ),
     ].join('\n'),
 
     '## What we do',
