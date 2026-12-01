@@ -93,6 +93,16 @@ const structuredData = {
       foundingDate: '2022',
       vatID: 'CZ09949194',
       email: CONTACT_EMAILS.general,
+      numberOfEmployees: { '@type': 'QuantitativeValue', minValue: 30 },
+      contactPoint: [
+        { contactType: 'sales', email: CONTACT_EMAILS.projects },
+        { contactType: 'press', email: CONTACT_EMAILS.press },
+        { contactType: 'recruitment', email: CONTACT_EMAILS.jobs },
+      ].map((point) => ({
+        '@type': 'ContactPoint',
+        ...point,
+        availableLanguage: ['English', 'Czech'],
+      })),
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Bubenská 1477/1',
