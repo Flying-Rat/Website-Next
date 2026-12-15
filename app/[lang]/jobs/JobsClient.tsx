@@ -147,6 +147,9 @@ export function JobsClient() {
 
                 {isPast ? (
                   <div className="lg:col-span-9">
+                    <p className="mb-8 max-w-3xl text-md leading-relaxed text-pretty text-secondary sm:text-[17px]">
+                      {t('jobs.closedNote')}
+                    </p>
                     <PastPositions
                       positions={section.positions.map((position) => ({
                         ...position,
