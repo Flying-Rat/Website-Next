@@ -339,7 +339,10 @@
     "copyLink": "Copy link",
     "linkCopied": "Link copied",
     "closed": "Closed",
-    "closedNote": "Applied for one of these and haven't heard back? We're sorry for the wait. We've received more applications than we can keep up with, and we need a little more time. Yours is still in our pipeline, even if the position is now closed.",
+    "closedNote": {
+      "title": "Applied for one of these and haven't heard back?",
+      "body": "We're sorry for the wait. We've received more applications than we can keep up with, and we need a little more time. Yours is still in our pipeline, even if the position is now closed."
+    },
     "levels": {
       "junior": "Junior",
       "medior": "Medior",

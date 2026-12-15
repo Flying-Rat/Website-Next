@@ -339,7 +339,10 @@
     "copyLink": "Kopírovat odkaz",
     "linkCopied": "Odkaz zkopírován",
     "closed": "Uzavřeno",
-    "closedNote": "Čekáš na odpověď k některé z těchto pozic? Omlouváme se, že to trvá. Přihlášek nám přišlo víc, než stíháme, a potřebujeme ještě trochu času. S tou tvojí dál počítáme, i když už je pozice uzavřená.",
+    "closedNote": {
+      "title": "Čekáš na odpověď k některé z těchto pozic?",
+      "body": "Omlouváme se, že to trvá. Přihlášek nám přišlo víc, než stíháme, a potřebujeme ještě trochu času. S tou tvojí dál počítáme, i když už je pozice uzavřená."
+    },
     "levels": {
       "junior": "Junior",
       "medior": "Medior",
