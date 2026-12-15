@@ -484,6 +484,17 @@
           "Jira / YouTrack (nebo podobné)"
         ]
       },
+      "communityManager": {
+        "title": "Community Manager",
+        "description": "Hry spojují lidi a my hledáme někoho, koho na nich baví právě tohle. Budeš člověk, kterého naše komunita zná jménem: popovídáš si s lidmi na Discordu, ukážeš, na čem zrovna děláme, potkáš se s nimi na meetupech a game jamech a týmu předáš, co si komunita opravdu myslí. Na internetu je dnes spousta věcí automatická, a o to víc znamená odpověď od skutečného člověka. Pokud tě zajímají lidé, píšeš tak, jak mluvíš, a máš vztah ke hrám, rádi tě poznáme.",
+        "points": [
+          "Zkušenosti s péčí o komunitu, herní i jinou",
+          "Milý a srozumitelný psaný projev v angličtině, čeština výhodou",
+          "Discord a sociální sítě jako doma",
+          "Chuť potkávat lidi na akcích",
+          "Trpělivost a empatie, i když je zpětná vazba tvrdá"
+        ]
+      },
       "marketingManager": {
         "title": "Marketing Manager",
         "description": "Urči, jak Flying Rat Studio mluví se světem herního vývoje. Budeš tvořit naši komunikaci, spravovat sociální sítě, koordinovat oznámení s partnerskými studii a pomáhat budovat naši pověst spolehlivého technického partnera. Výhodou jsou zkušenosti s marketingem v herním průmyslu nebo v B2B tech sektoru.",
@@ -696,8 +707,8 @@
       },
       "jobs": {
         "title": "Kariéra | Flying Rat Studio",
-        "description": "Přidej se k Flying Rat Studiu v Praze. Hledáme programátory, producenty, marketéry a IT specialisty, kteří s námi budou vydávat skvělé hry.",
-        "socialDescription": "Přidej se k Flying Rat Studiu v Praze. Hledáme programátory, producenty, marketéry a IT specialisty."
+        "description": "Přidej se k Flying Rat Studiu v Praze. Hledáme QA engineery, IT specialisty a community managera, kteří s námi budou vydávat skvělé hry.",
+        "socialDescription": "Přidej se k Flying Rat Studiu v Praze. Hledáme QA engineery, IT specialisty a community managera."
       },
       "press": {
         "title": "Pro média | Flying Rat Studio",

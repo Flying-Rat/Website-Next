@@ -484,6 +484,17 @@
           "Jira / YouTrack (or similar)"
         ]
       },
+      "communityManager": {
+        "title": "Community Manager",
+        "description": "Games bring people together, and we're looking for someone who loves that part most. You'll be the person our community knows by name: chatting on Discord, sharing what we're working on, saying hello at meetups and game jams, and letting the team know what people really think. So much online is automated these days that a real reply from a real person means a lot. If you're curious about people, write the way you talk, and care about games, we'd love to meet you.",
+        "points": [
+          "Experience looking after a community, in games or elsewhere",
+          "Warm, clear writing in English; Czech a plus",
+          "At home on Discord & social media",
+          "Happy to meet people at events",
+          "Patience & empathy, even when feedback is tough"
+        ]
+      },
       "marketingManager": {
         "title": "Marketing Manager",
         "description": "Shape how Flying Rat Studio connects with the game development world. You'll craft our messaging, manage our social presence, coordinate with partner studios on announcements, and help grow our reputation as a go-to technical partner. Experience in games or B2B tech marketing is preferred.",
@@ -696,8 +707,8 @@
       },
       "jobs": {
         "title": "Jobs | Flying Rat Studio",
-        "description": "Join Flying Rat Studio in Prague. We're hiring engineers, producers, marketers, and IT specialists to help ship great games.",
-        "socialDescription": "Join Flying Rat Studio in Prague. We're hiring engineers, producers, marketers, and IT specialists."
+        "description": "Join Flying Rat Studio in Prague. We're hiring QA engineers, IT specialists, and a community manager to help ship great games.",
+        "socialDescription": "Join Flying Rat Studio in Prague. We're hiring QA engineers, IT specialists, and a community manager."
       },
       "press": {
         "title": "Press Kit | Flying Rat Studio",
