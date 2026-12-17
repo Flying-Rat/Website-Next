@@ -6,7 +6,6 @@ import { useEffect } from 'react';
 import { ContactSection } from '../../components/ContactSection';
 import { ArrowRightIcon, CheckIcon, LinkIcon, MapPinIcon } from '../../components/icons';
 import { LabelledList } from '../../components/LabelledList';
-import { MartyAvatar } from '../../components/MartyAvatar';
 import { SecondaryPageShell } from '../../components/SecondaryPageShell';
 import { SectionHeader } from '../../components/SectionHeader';
 import { useClipboard } from '../../hooks/useClipboard';
@@ -148,16 +147,13 @@ export function JobsClient() {
 
                 {isPast ? (
                   <div className="lg:col-span-9">
-                    <div className="surface-card mb-8 flex flex-col gap-4 p-5 sm:flex-row sm:gap-6 sm:p-8">
-                      <MartyAvatar className="size-12" />
-                      <div>
-                        <h4 className="font-display text-xl font-semibold text-balance">
-                          {t('jobs.closedNote.title')}
-                        </h4>
-                        <p className="mt-2 max-w-2xl text-md leading-relaxed text-pretty text-muted">
-                          {t('jobs.closedNote.body')}
-                        </p>
-                      </div>
+                    <div className="surface-card mb-8 border-accent/30 bg-accent/[0.06] p-5 sm:p-8">
+                      <h4 className="font-display text-xl font-semibold text-balance">
+                        {t('jobs.closedNote.title')}
+                      </h4>
+                      <p className="mt-2 max-w-2xl text-md leading-relaxed text-pretty text-muted">
+                        {t('jobs.closedNote.body')}
+                      </p>
                     </div>
                     <PastPositions
                       positions={section.positions.map((position) => ({
